@@ -84,14 +84,14 @@
   .readout b { font-size: 22px; font-weight: 500; color: var(--trace); margin-right: 4px; }
   .beat { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--trace); margin-right: 6px; animation: beat 1s ease-in-out infinite; }
   .cover-label {
-    position: absolute; left: 14px; bottom: 12px;
+    position: absolute; right: 14px; bottom: 12px;
     font-family: var(--font-mono); font-size: 11px; color: var(--monitor-text); letter-spacing: .08em; opacity: .8;
   }
 
-  header { display: grid; justify-items: center; gap: 8px; text-align: center; margin-top: -70px; position: relative; }
+  header { display: grid; justify-items: center; gap: 8px; text-align: center; margin-top: -76px; position: relative; }
   .avatar {
-    width: 104px; height: 104px; border-radius: 50%;
-    display: block; object-fit: cover;
+    width: 120px; height: 120px; border-radius: 50%;
+    display: block; object-fit: cover; object-position: 50% 35%;
     background: var(--card); border: 3px solid var(--accent);
     box-shadow: 0 0 0 6px var(--bg);
     font-family: var(--font-display); font-weight: 700; font-size: 30px; color: var(--accent-ink);
@@ -226,7 +226,7 @@
   </div>
 
   <header>
-    <img class="avatar" src="avatar.jpg" alt="Dr. Marcelo Buhezo" width="104" height="104">
+    <img class="avatar" src="avatar.jpg" alt="Dr. Marcelo Buhezo" width="120" height="120">
     <h1>Dr. Marcelo Buhezo</h1>
     <p class="role">Research Consultant, Johns Hopkins Bloomberg School of Public Health</p>
     <p class="bio">Médico epidemiólogo y docente universitario. Divulgación médica, preparación MIR y herramientas para estudiar mejor.</p>
