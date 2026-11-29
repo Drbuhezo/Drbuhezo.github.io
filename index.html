@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dr. Buhezo · Enlaces</title>
+<meta name="description" content="Médico epidemiólogo y docente universitario. Divulgación médica, preparación MIR y herramientas para estudiar mejor.">
+<meta property="og:title" content="Dr. Marcelo Buhezo">
+<meta property="og:description" content="Grupo de WhatsApp, curso, sistema de repaso espaciado e Instagram.">
+<meta property="og:image" content="avatar.jpg">
+<link rel="icon" href="avatar.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; }
+  /* Layout: portada tipo monitor con papel de ECG y trazo en movimiento; debajo una columna estrecha de enlaces */
+  :root {
+    --bg: #F2F5F7;
+    --card: #FFFFFF;
+    --line: #DCE3E8;
+    --fg: #2E2E2E;
+    --muted: #5E6B74;
+    --accent: #1AA8EC;
+    --accent-ink: #0A6F9F;
+    --wa: #1F9E57;
+    --monitor: #0E1A21;
+    --monitor-grid: rgba(26, 168, 236, 0.16);
+    --monitor-grid-strong: rgba(26, 168, 236, 0.30);
+    --trace: #3FC3FF;
+    --monitor-text: #BFE9FF;
+    --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #12171B; --card: #1B2227; --line: #2C363D; --fg: #EEF2F4; --muted: #9AA8B1;
+      --accent: #3DB8F2; --accent-ink: #7FD0F7; --wa: #3CC57A;
+      --monitor: #0A1318; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #12171B; --card: #1B2227; --line: #2C363D; --fg: #EEF2F4; --muted: #9AA8B1;
+    --accent: #3DB8F2; --accent-ink: #7FD0F7; --wa: #3CC57A;
+    --monitor: #0A1318; color-scheme: dark;
+  }
+
+  body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.5; }
+
+  .page {
+    max-width: 460px; margin: 0 auto;
+    padding-block: 20px 36px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: grid; gap: 24px;
+  }
+
+  /* Portada: monitor con papel de ECG (cuadros de 1 mm y 5 mm) */
+  .cover {
+    position: relative; height: 190px; border-radius: 20px; overflow: hidden;
+    background-color: var(--monitor);
+    background-image:
+      linear-gradient(var(--monitor-grid-strong) 1px, transparent 1px),
+      linear-gradient(90deg, var(--monitor-grid-strong) 1px, transparent 1px),
+      linear-gradient(var(--monitor-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--monitor-grid) 1px, transparent 1px);
+    background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
+    background-position: -1px -1px;
+    animation: rise .6s ease-out both;
+  }
+  .cover svg.ecg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .trace {
+    fill: none; stroke: var(--trace); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round;
+    filter: drop-shadow(0 0 4px rgba(63, 195, 255, .75));
+  }
+  .scroll { animation: sweep 4s linear infinite; }
+  .readout {
+    position: absolute; top: 12px; left: 14px; right: 14px;
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-family: var(--font-mono); font-size: 12px; color: var(--monitor-text); letter-spacing: .06em;
+  }
+  .readout b { font-size: 22px; font-weight: 500; color: var(--trace); margin-right: 4px; }
+  .beat { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--trace); margin-right: 6px; animation: beat 1s ease-in-out infinite; }
+  .cover-label {
+    position: absolute; left: 14px; bottom: 12px;
+    font-family: var(--font-mono); font-size: 11px; color: var(--monitor-text); letter-spacing: .08em; opacity: .8;
+  }
+
+  header { display: grid; justify-items: center; gap: 8px; text-align: center; margin-top: -70px; position: relative; }
+  .avatar {
+    width: 104px; height: 104px; border-radius: 50%;
+    display: block; object-fit: cover;
+    background: var(--card); border: 3px solid var(--accent);
+    box-shadow: 0 0 0 6px var(--bg);
+    font-family: var(--font-display); font-weight: 700; font-size: 30px; color: var(--accent-ink);
+    animation: pop .5s .25s ease-out both;
+  }
+  h1 { margin: 6px 0 0; font-family: var(--font-display); font-weight: 700; font-size: 27px; line-height: 1.15; text-wrap: balance; }
+  .role { margin: 0; font-size: 14px; font-weight: 600; color: var(--accent-ink); max-width: 36ch; text-wrap: balance; }
+  .bio { margin: 0; color: var(--muted); font-size: 15px; max-width: 36ch; }
+  header > * { animation: rise .5s ease-out both; }
+  header > h1 { animation-delay: .3s; }
+  header > .role { animation-delay: .38s; }
+  header > .bio { animation-delay: .46s; }
+
+  nav { display: grid; gap: 12px; }
+  .link {
+    position: relative;
+    display: grid; grid-template-columns: 44px 1fr 20px; align-items: center; gap: 14px;
+    padding: 14px 16px; border-radius: 14px;
+    background: var(--card); border: 1px solid var(--line);
+    color: var(--fg); text-decoration: none;
+    transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+    animation: rise .5s ease-out both;
+  }
+  .link:nth-child(1) { animation-delay: .55s; }
+  .link:nth-child(2) { animation-delay: .65s; }
+  .link:nth-child(3) { animation-delay: .75s; }
+  .link:nth-child(4) { animation-delay: .85s; }
+  .link:nth-child(5) { animation-delay: .95s; }
+  .link:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 6px 18px -10px var(--accent); }
+  .link:hover .arrow { transform: translate(2px, -2px); color: var(--accent-ink); }
+  .link:hover .ico { transform: rotate(-6deg) scale(1.06); }
+  .link:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .link.main { border: 2px solid var(--wa); }
+  .link.main::after {
+    content: ""; position: absolute; inset: -2px; border-radius: 15px; border: 2px solid var(--wa);
+    animation: ring 2.4s ease-out 1.4s infinite; pointer-events: none;
+  }
+  .ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; color: #FFFFFF; transition: transform .2s ease; box-shadow: inset 0 -2px 0 rgba(0,0,0,.12); }
+  .ico svg { width: 28px; height: 28px; }
+  .ico.wa { background: #25D366; }
+  .ico.course { background: linear-gradient(145deg, #2E3A43, #0E1A21); color: #3FC3FF; }
+  .ico.anki { background: linear-gradient(145deg, #3FC3FF, #1A8FD0); }
+  .ico.srs { background: linear-gradient(145deg, #1F9C80, #0E6B58); }
+  .ico.ig { background: radial-gradient(circle at 30% 107%, #FDD86A 0%, #F9A13A 18%, #E1306C 50%, #C13584 70%, #5B51D8 100%); }
+  .txt { min-width: 0; display: grid; gap: 2px; }
+  .txt strong { font-family: var(--font-display); font-weight: 700; font-size: 17px; line-height: 1.25; }
+  .txt span { color: var(--muted); font-size: 14px; line-height: 1.35; }
+  .arrow { color: var(--muted); transition: transform .15s ease, color .15s ease; }
+  .arrow svg { width: 20px; height: 20px; display: block; }
+
+  @keyframes rise { from { opacity: .001; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @keyframes pop { from { opacity: .001; transform: scale(.7); } to { opacity: 1; transform: none; } }
+  @keyframes sweep { from { transform: translateX(0); } to { transform: translateX(-400px); } }
+  @keyframes beat { 0%, 100% { transform: scale(1); opacity: .6; } 15% { transform: scale(1.5); opacity: 1; } }
+  @keyframes ring { 0% { opacity: .7; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(1.05, 1.18); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<main class="page">
+  <div class="cover" aria-hidden="true">
+    <svg class="ecg" viewBox="0 0 400 190" preserveAspectRatio="xMinYMid slice">
+      <g class="scroll"><path class="trace" id="trace" d=""/></g>
+    </svg>
+    <div class="readout">
+      <span><span class="beat"></span>DII</span>
+      <span><b>60</b>lpm</span>
+    </div>
+    <div class="cover-label">25 mm/s · 10 mm/mV</div>
+  </div>
+
+  <header>
+    <img class="avatar" src="avatar.jpg" alt="Dr. Marcelo Buhezo" width="104" height="104">
+    <h1>Dr. Marcelo Buhezo</h1>
+    <p class="role">Research Consultant, Johns Hopkins Bloomberg School of Public Health</p>
+    <p class="bio">Médico epidemiólogo y docente universitario. Divulgación médica, preparación MIR y herramientas para estudiar mejor.</p>
+  </header>
+
+  <nav aria-label="Enlaces">
+    <a class="link main" href="https://chat.whatsapp.com/JRJiqHCtTj2CponspXJJ6w" data-goatcounter-click="whatsapp" target="_blank" rel="noopener">
+      <span class="ico wa" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M3.2 20.8l1.3-4.6A9 9 0 1 1 7.8 19.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path fill="currentColor" d="M9.1 7.6c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 .9-1 2.2s1 2.6 1.1 2.8c.1.2 2 3.1 4.9 4.3 2.4.9 2.9.8 3.4.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3l-1.8-.9c-.2-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.6.1-.3-.1-1.1-.4-2.1-1.3-.8-.7-1.3-1.6-1.5-1.8-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9z"/></svg>
+      </span>
+      <span class="txt">
+        <strong>Grupo de divulgación médica</strong>
+        <span>WhatsApp: aquí comparto prompts, archivos y avisos de los lives</span>
+      </span>
+      <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+    </a>
+
+    <a class="link" href="https://claude.ai/artifact/8fRZATmymzEQ6tJQ3WMXxi" data-goatcounter-click="curso" target="_blank" rel="noopener">
+      <span class="ico course" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3H4v5.5a4.5 4.5 0 0 0 9 0V3h-1"/><path d="M8.5 13v2.5a5.5 5.5 0 0 0 11 0V13"/><circle cx="19.5" cy="10.5" r="2.3" fill="currentColor" fill-opacity=".25"/></svg>
+      </span>
+      <span class="txt">
+        <strong>Curso Introducción a la Medicina</strong>
+        <span>Información e inscripción</span>
+      </span>
+      <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+    </a>
+
+    <a class="link" href="https://claude.ai/artifact/YZ3TN16PZXErWu8bgr1zn8" data-goatcounter-click="repaso-espaciado" target="_blank" rel="noopener">
+      <span class="ico srs" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4.5h-4.5"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/></svg>
+      </span>
+      <span class="txt">
+        <strong>Sistema de repaso espaciado</strong>
+        <span>Guía para montar con Claude Code tus tarjetas tipo test diarias</span>
+      </span>
+      <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+    </a>
+
+    <a class="link" href="https://www.instagram.com/dr_buhezo/" data-goatcounter-click="instagram" target="_blank" rel="noopener">
+      <span class="ico ig" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="4" width="16" height="16" rx="4.8"/><circle cx="12" cy="12" r="3.8"/><circle cx="16.6" cy="7.4" r="1.1" fill="currentColor" stroke="none"/></svg>
+      </span>
+      <span class="txt">
+        <strong>Instagram</strong>
+        <span>@dr_buhezo: reels, carruseles y casos clínicos</span>
+      </span>
+      <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+    </a>
+  </nav>
+</main>
+
+<script>
+  // Trazo de ECG: un complejo P-QRS-T cada 100 unidades (1 s a 60 lpm), repetido para que el desplazamiento sea continuo
+  (function () {
+    var complex = "l14 0 q4 -9 8 0 l6 0 l3 6 l5 -62 l5 70 l4 -14 l10 0 q7 -16 14 0 l31 0";
+    var d = "M0 118";
+    for (var i = 0; i < 9; i++) d += " " + complex;
+    var el = document.getElementById("trace");
+    if (el) el.setAttribute("d", d);
+  })();
+</script>
+
+<!-- Contador de visitas y clics (GoatCounter: sin cookies ni datos personales) -->
+<script data-goatcounter="https://drbuhezo.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
